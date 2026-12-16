@@ -19,8 +19,6 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.2",
-    "@astrojs/vercel": "^12.0.0",
-    "@vercel/analytics": "^2.0.1",
     "astro": "^7.0.0",
     "leaflet": "^1.9.4"
   },
@@ -40,7 +38,6 @@
     "vitest": "^5.0.0"
   },
   "resolutions": {
-    "**/@vercel/routing-utils/path-to-regexp": "6.3.0",
     "**/@mapbox/node-pre-gyp/tar": "^8.0.2",
     "**/css-what": "^8.1.0"
   }
