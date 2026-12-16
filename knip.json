@@ -1,4 +1,4 @@
 {
   "ignoreBinaries": ["findstr"],
-  "ignoreDependencies": ["@vercel/analytics", "@emnapi/runtime"]
+  "ignoreDependencies": ["@emnapi/runtime"]
 }
