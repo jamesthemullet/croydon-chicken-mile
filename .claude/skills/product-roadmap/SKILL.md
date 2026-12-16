@@ -26,7 +26,7 @@ treat cross-linking as an acquisition idea, not an assumption.
 - `README.md` — states the site's tongue-in-cheek tone — keep proposed feature names/content in
   that voice, not generic SaaS language.
 - `AUDIT.md` if present — don't duplicate known bugs/gaps as roadmap features.
-- `package.json` — Astro + `leaflet` + `@vercel/analytics` + `@astrojs/sitemap`; no database, no
+- `package.json` — Astro (static, on Cloudflare) + `leaflet` + `@astrojs/sitemap`; no database, no
   CMS, no auth — content is presumably hardcoded in `index.astro`; confirm before proposing
   anything needing persistence.
 - `src/pages/index.astro` — the entire current site lives in this one file.
