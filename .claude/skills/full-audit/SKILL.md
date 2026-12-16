@@ -7,7 +7,7 @@ description: Run a full audit of the Croydon Chicken Mile website (Astro static 
 
 Produces a holistic health report for the Croydon Chicken Mile site: a single-page **Astro**
 static site (TypeScript, no backend/API, no database) that lists Croydon's fried chicken shops,
-deployed to Vercel at `croydonchickenmile.co.uk`. This is NOT a PR/diff review — lint
+deployed to Cloudflare Workers (static assets, `wrangler.jsonc`) at `croydonchickenmile.co.uk`. This is NOT a PR/diff review — lint
 (`yarn lint` / Biome), type-checking (`yarn ts-check` / `astro check`), unit tests (`yarn test` /
 Vitest), e2e tests (`yarn test:e2e` / Playwright), a homepage axe a11y check, and dead-code/unused
 dependency detection (`yarn knip`) are already enforced as CI gates on every PR (see
@@ -138,7 +138,7 @@ site.
   it's only loaded when the map scrolls into view, not eagerly on page load), image weight in
   `public/images/`, whether images use modern formats/responsive `srcset` via Astro's image
   tooling, render-blocking resources (fonts, CSS).
-- Since this is a static site on Vercel there's no server response time to check — skip
+- Since this is a static site served from Cloudflare there's no server response time to check — skip
   backend-style checks entirely.
 
 ### 4. SEO / metadata
@@ -165,15 +165,15 @@ site.
 
 - This is a static site with no auth, sessions, or server-side secrets — skip anything
   session/CORS/backend related.
-- `vercel.json` already sets CSP, HSTS, X-Frame-Options, X-Content-Type-Options,
+- `public/_headers` already sets CSP, HSTS, X-Frame-Options, X-Content-Type-Options,
   Referrer-Policy, and Permissions-Policy — verify these headers are actually present on the
   live deployed response (not just declared in config), and that the CSP's allow-list
-  (`*.tile.openstreetmap.org`, `va.vercel-scripts.com`, `vercel.live`, Google Fonts) is still
+  (`*.tile.openstreetmap.org`, Cloudflare Web Analytics, Google Fonts) is still
   accurate and not broader than what the site actually uses.
 - Dependency vulnerabilities: `yarn audit`, or check Renovate's open PR backlog (`renovate.json`
   is configured) for any long-stale security-relevant updates.
 - Confirm no API keys, tokens, or analytics IDs are hardcoded client-side beyond what's expected
-  to be public (e.g. Vercel Web Analytics is expected to be client-visible).
+  to be public (e.g. Cloudflare Web Analytics is expected to be client-visible).
 
 ### 7. Content & feature accuracy
 
