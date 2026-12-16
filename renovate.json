@@ -1,7 +1,7 @@
 {
   "extends": ["config:recommended"],
   "timezone": "Europe/London",
-  "schedule": ["* 2-5 * * *"],
+  "schedule": ["* 2-5 * * 1"],
   "rebaseWhen": "conflicted",
   "minimumReleaseAge": "1 day",
   "packageRules": [
