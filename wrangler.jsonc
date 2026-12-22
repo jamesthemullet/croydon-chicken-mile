@@ -4,5 +4,7 @@
   // Static site: Astro builds to dist/ and Cloudflare serves it directly, with no Worker code.
   "assets": {
     "directory": "./dist"
-  }
+  },
+  // Required by `wrangler preview`, which Cloudflare runs for pull request branches.
+  "previews": {}
 }
