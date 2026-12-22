@@ -40,6 +40,7 @@
   },
   "resolutions": {
     "**/@mapbox/node-pre-gyp/tar": "^8.0.2",
-    "**/css-what": "^8.1.0"
+    "**/css-what": "^8.1.0",
+    "**/domutils": "^4.1.0"
   }
 }
