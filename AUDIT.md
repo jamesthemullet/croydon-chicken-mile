@@ -45,7 +45,7 @@ audit adds new findings to the bottom of each section and leaves checked items a
 
 ## 6. Security
 
-- [ ] CSP's `script-src` and `style-src` both include `'unsafe-inline'` (`vercel.json:13`), significantly weakening XSS protection with no nonce/hash-based alternative in place. Evaluate moving to nonces/hashes for inline scripts and styles. (found: 2026-09-01)
+- [x] CSP's `script-src` and `style-src` both include `'unsafe-inline'` (`vercel.json:13`), significantly weakening XSS protection with no nonce/hash-based alternative in place. Evaluate moving to nonces/hashes for inline scripts and styles. (found: 2026-09-01) (resolved: 2026-12-25 — config now lives in `public/_headers` since the move to Cloudflare; the whole static build has exactly one inline `<style>` block and one inline `<script type="module">` block, both identical across all 17 pages, so `'unsafe-inline'` was replaced with their exact `sha256-...` hashes in both directives)
 - [ ] Live response includes `Access-Control-Allow-Origin: *`, which isn't declared anywhere in `vercel.json` — likely a Vercel platform default for static assets given there are no API routes, but worth confirming it isn't exposing anything unintended. (found: 2026-09-01)
 - [x] `package.json` has no `license` field (flagged by `yarn audit`'s warning output) — minor packaging hygiene gap, not a vulnerability. (found: 2026-09-01) (resolved: 2026-09-16)
 
